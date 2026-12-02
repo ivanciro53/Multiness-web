@@ -112,10 +112,15 @@ a { color: var(--blue); }
 .foot { background: #0a1c36; color: #8ea4c2; font-size: 14px; padding-block: 22px; }
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
 
-/* Tablet */
-@media (max-width: 960px) {
+/* Narrow laptop: 5 facts don't fit in one row */
+@media (max-width: 1180px) {
   .facts-in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .facts-in div { padding-left: 0 !important; border-right: 0; }
+}
+
+/* Tablet */
+@media (max-width: 960px) {
+  .cta .split { grid-template-columns: minmax(0, 1fr); }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 30vw, 260px); }
   .why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

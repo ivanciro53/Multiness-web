@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Multiness Aerospace</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Flight cable harness and EGSE manufacturing in Miami, FL. Quick-turn, build-to-print support for aerospace and satellite programs of any production volume. Low volume orders also welcome.">
 <link rel="icon" href="assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,6 +168,10 @@
     <span>7248 SW 42nd Terrace, Miami, FL 33155</span>
   </div>
 </footer>
-<script>{ const y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear(); }</script>
+<script>{
+  const y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
+  const t = document.getElementById('nav-toggle');
+  document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => { if (t) t.checked = false; }));
+}</script>
 </body>
 </html>
