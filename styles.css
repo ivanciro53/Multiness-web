@@ -143,6 +143,8 @@ a { color: var(--blue); }
   .why { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
+  .actions { flex-wrap: nowrap; gap: 10px; }
+  .actions .btn { flex: 1 1 auto; text-align: center; padding: 12px 10px; font-size: 15px; white-space: nowrap; overflow-wrap: normal; }
   .facts-in { grid-template-columns: minmax(0, 1fr); }
   .facts-in div { padding-block: 16px; border-bottom: 1px solid rgba(255,255,255,.12); }
 }
