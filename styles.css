@@ -108,6 +108,19 @@ a { color: var(--blue); }
 .contact dt { font-size: 13px; color: #a9bdd6; margin-bottom: 4px; }
 .contact dd { margin: 0; font-size: 18px; font-weight: 500; overflow-wrap: anywhere; }
 .contact a { color: #fff; }
+.mail-line { margin: 0; }
+.mail-line a { color: #fff; font-weight: 500; overflow-wrap: anywhere; }
+.qform { display: grid; gap: 16px; align-self: start; }
+.qform .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.qform label { display: grid; gap: 6px; font-size: 13px; color: #a9bdd6; }
+.qform input, .qform textarea { width: 100%; font: inherit; font-size: 16px; color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 6px; padding: 12px 14px; }
+.qform textarea { resize: vertical; min-height: 130px; }
+.qform input:focus, .qform textarea:focus { outline: none; border-color: rgba(255,255,255,.5); }
+.qform .btn { justify-self: start; cursor: pointer; font: inherit; font-weight: 600; }
+.qform .btn:disabled { opacity: .6; cursor: default; }
+.qform-status { margin: 0; color: #c8d7ea; font-size: 15px; }
+.qform-status:empty { display: none; }
+.qform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .foot { background: #0a1c36; color: #8ea4c2; font-size: 14px; padding-block: 22px; }
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
@@ -140,6 +153,7 @@ a { color: var(--blue); }
   .cap .photo.portrait { aspect-ratio: 4 / 5; }
   .cap.flip .photo { order: 0; }
   .ticks.two { grid-template-columns: minmax(0, 1fr); }
+  .qform .row { grid-template-columns: minmax(0, 1fr); }
   .why { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
