@@ -195,12 +195,11 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>© <span id="yr">2026</span> Multiness Aerospace LLC</span>
+    <span>© Multiness Aerospace LLC</span>
     <span>7108 SW 47th St, Miami, FL 33150</span>
   </div>
 </footer>
 <script>{
-  const y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
   const t = document.getElementById('nav-toggle');
   document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => { if (t) t.checked = false; }));
   const f = document.getElementById('qform');
