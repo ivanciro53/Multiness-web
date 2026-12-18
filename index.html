@@ -43,7 +43,7 @@
 
   <section class="facts">
     <div class="wrap facts-in">
-      <div><b>Quick turn delivery</b><span>Quotes in 2 business days</span></div>
+      <div><b>Quick turn delivery</b><span>Fast quote</span></div>
       <div><b>IPC/WHMA-A-620 Class 3</b><span>Plus Space Addendum</span></div>
       <div><b>ISO 7 clean room</b><span>Class 10,000, ESD controlled</span></div>
       <div><b>USA production</b><span>Manufactured in the United States</span></div>
@@ -154,7 +154,7 @@
       <div class="why">
         <div><h3>Engineering led</h3><p>Your build is reviewed by engineers who have designed, qualified and integrated flight harnesses themselves.</p></div>
         <div><h3>Build to print</h3><p>Precision fabrication to your drawings, specifications and acceptance requirements.</p></div>
-        <div><h3>Quick turn delivery</h3><p>Quotes in 2 business days. Schedule committed at quote and tracked through to delivery.</p></div>
+        <div><h3>Quick turn delivery</h3><p>Fast quote. Schedule committed at quote and tracked through to delivery.</p></div>
         <div><h3>Any production volume</h3><p>High and medium volume production runs, and we also take low volume orders, down to a single prototype set.</p></div>
         <div><h3>Direct engineering contact</h3><p>You talk to the people building your hardware, not a sales desk.</p></div>
         <div><h3>Schedule recovery and overflow</h3><p>Capacity when your primary supplier slips or demand spikes.</p></div>
@@ -163,17 +163,31 @@
   </section>
 
   <section id="contact" class="band cta">
-    <div class="wrap split">
+    <div class="wrap">
+      <h2>Tell us about your program</h2>
+      <div class="contact-grid">
       <div>
-        <h2>Tell us about your program</h2>
-        <p>Send your drawings, quantities and target dates. You will hear back from an engineer with a quote within 2 business days.</p>
-        <a class="btn" href="mailto:office@multinessaerospace.com?subject=Quote%20request">Email office@multinessaerospace.com</a>
+        <p>Send your drawings, quantities and target dates. You will hear back from an engineer with a fast quote.</p>
+        <p class="mail-line">You can also write to us at <a href="mailto:office@multinessaerospace.com">office@multinessaerospace.com</a></p>
       </div>
-      <dl class="contact">
-        <div><dt>Email</dt><dd><a href="mailto:office@multinessaerospace.com">office@multinessaerospace.com</a></dd></div>
-        <div><dt>Address</dt><dd>7108 SW 47th St<br>Miami, FL 33155</dd></div>
-        <div><dt>NAICS</dt><dd>336413 / 335931</dd></div>
-      </dl>
+      <form class="qform" id="qform" action="https://formsubmit.co/office@multinessaerospace.com" method="POST">
+        <input type="hidden" name="_subject" value="New quote request from multinessaerospace.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+        <div class="row">
+          <label><span>Name <i>*</i></span><input type="text" name="name" required autocomplete="name"></label>
+          <label><span>Email <i>*</i></span><input type="email" name="email" required autocomplete="email"></label>
+        </div>
+        <div class="row">
+          <label><span>Company <i>*</i></span><input type="text" name="company" required autocomplete="organization"></label>
+          <label><span>Telephone <i>*</i></span><input type="tel" name="telephone" required autocomplete="tel"></label>
+        </div>
+        <label><span>Message</span><textarea name="message" rows="5"></textarea></label>
+        <button type="submit" class="btn">Send message</button>
+        <p class="qform-status" role="status" aria-live="polite"></p>
+      </form>
+      </div>
     </div>
   </section>
 
@@ -181,14 +195,27 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>© <span id="yr">2026</span> Multiness Aerospace LLC</span>
-    <span>7108 SW 47th St, Miami, FL 33155</span>
+    <span>© Multiness Aerospace LLC</span>
+    <span>7108 SW 47th St, Miami, FL 33150</span>
   </div>
 </footer>
 <script>{
-  const y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();
   const t = document.getElementById('nav-toggle');
   document.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => { if (t) t.checked = false; }));
+  const f = document.getElementById('qform');
+  if (f) f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const st = f.querySelector('.qform-status'), b = f.querySelector('button');
+    b.disabled = true; st.textContent = 'Sending...';
+    try {
+      const r = await fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
+      if (!r.ok) throw 0;
+      f.reset(); st.textContent = 'Thank you. Your message was sent and we will get back to you shortly.';
+    } catch (_) {
+      st.textContent = 'Something went wrong. Please write to office@multinessaerospace.com';
+    }
+    b.disabled = false;
+  });
 }</script>
 </body>
 </html>

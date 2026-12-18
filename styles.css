@@ -108,6 +108,24 @@ a { color: var(--blue); }
 .contact dt { font-size: 13px; color: #a9bdd6; margin-bottom: 4px; }
 .contact dd { margin: 0; font-size: 18px; font-weight: 500; overflow-wrap: anywhere; }
 .contact a { color: #fff; }
+.cta h2 { margin-bottom: clamp(28px, 4vw, 48px); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.cta .contact-grid p { font-size: 17px; margin-bottom: 14px; }
+.mail-line a { color: #6fb0f2; text-decoration: none; overflow-wrap: anywhere; }
+.mail-line a:hover { text-decoration: underline; }
+.qform { display: grid; gap: 28px; }
+.qform .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 24px; }
+.qform label { display: grid; gap: 8px; }
+.qform label span { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #a9bdd6; }
+.qform label i { font-style: normal; color: #6fb0f2; }
+.qform input, .qform textarea { width: 100%; font: inherit; font-size: 16px; color: #fff; background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.3); border-radius: 0; padding: 8px 0; }
+.qform textarea { resize: vertical; min-height: 120px; }
+.qform input:focus, .qform textarea:focus { outline: none; border-bottom-color: #6fb0f2; }
+.qform .btn { width: calc(50% - 12px); cursor: pointer; font: inherit; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 15px; }
+.qform .btn:disabled { opacity: .6; cursor: default; }
+.qform-status { margin: 0; color: #c8d7ea; font-size: 15px; }
+.qform-status:empty { display: none; }
+.qform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .foot { background: #0a1c36; color: #8ea4c2; font-size: 14px; padding-block: 22px; }
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
@@ -140,6 +158,8 @@ a { color: var(--blue); }
   .cap .photo.portrait { aspect-ratio: 4 / 5; }
   .cap.flip .photo { order: 0; }
   .ticks.two { grid-template-columns: minmax(0, 1fr); }
+  .qform .row, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .qform .btn { width: 100%; }
   .why { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 480px) {
