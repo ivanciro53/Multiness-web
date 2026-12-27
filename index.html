@@ -170,11 +170,12 @@
         <p>Send your drawings, quantities and target dates. You will hear back from an engineer with a fast quote.</p>
         <p class="mail-line">You can also write to us at <a href="mailto:office@multinessaerospace.com">office@multinessaerospace.com</a></p>
       </div>
-      <form class="qform" id="qform" action="https://formsubmit.co/office@multinessaerospace.com" method="POST">
-        <input type="hidden" name="_subject" value="New quote request from multinessaerospace.com">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+      <form class="qform" id="qform" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+        <input type="hidden" name="subject" value="New quote request from multinessaerospace.com">
+        <input type="hidden" name="from_name" value="Multiness Aerospace website">
+        <input type="hidden" name="redirect" value="https://www.multinessaerospace.com/#contact">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="row">
           <label><span>Name <i>*</i></span><input type="text" name="name" required autocomplete="name"></label>
           <label><span>Email <i>*</i></span><input type="email" name="email" required autocomplete="email"></label>
@@ -208,8 +209,9 @@
     const st = f.querySelector('.qform-status'), b = f.querySelector('button');
     b.disabled = true; st.textContent = 'Sending...';
     try {
-      const r = await fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
-      if (!r.ok) throw 0;
+      const r = await fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
+      const j = await r.json();
+      if (!r.ok || !j.success) throw 0;
       f.reset(); st.textContent = 'Thank you. Your message was sent and we will get back to you shortly.';
     } catch (_) {
       st.textContent = 'Something went wrong. Please write to office@multinessaerospace.com';
